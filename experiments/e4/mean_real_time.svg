@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="560" viewBox="0 0 1050 560">
+<rect width="1050" height="560" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#17283b">
+<text x="24" y="34" font-size="23" font-weight="bold">E4 — Mean elapsed copy time</text>
+<text x="24" y="58" font-size="14">20 MiB source | 3 runs per configuration | seconds (log scale)</text>
+<line x1="230.00" y1="82" x2="230.00" y2="490" stroke="#d8dfe8"/>
+<text x="230.00" y="512" text-anchor="middle" font-size="12">0.01</text>
+<line x1="380.00" y1="82" x2="380.00" y2="490" stroke="#d8dfe8"/>
+<text x="380.00" y="512" text-anchor="middle" font-size="12">0.1</text>
+<line x1="530.00" y1="82" x2="530.00" y2="490" stroke="#d8dfe8"/>
+<text x="530.00" y="512" text-anchor="middle" font-size="12">1</text>
+<line x1="680.00" y1="82" x2="680.00" y2="490" stroke="#d8dfe8"/>
+<text x="680.00" y="512" text-anchor="middle" font-size="12">10</text>
+<line x1="830.00" y1="82" x2="830.00" y2="490" stroke="#d8dfe8"/>
+<text x="830.00" y="512" text-anchor="middle" font-size="12">100</text>
+<text x="218" y="107" text-anchor="end" font-size="14">sys-byte</text>
+<rect x="230" y="88" width="504.60" height="25" rx="2" fill="#246d98"/>
+<circle cx="734.60" cy="100.5" r="3" fill="#246d98"/>
+<text x="742.60" y="106" font-size="13">23.121847 s</text>
+<text x="218" y="146" text-anchor="end" font-size="14">sys-buffer-128</text>
+<rect x="230" y="127" width="192.71" height="25" rx="2" fill="#246d98"/>
+<circle cx="422.71" cy="139.5" r="3" fill="#246d98"/>
+<text x="430.71" y="145" font-size="13">0.192642 s</text>
+<text x="218" y="185" text-anchor="end" font-size="14">sys-buffer-1024</text>
+<rect x="230" y="166" width="82.50" height="25" rx="2" fill="#246d98"/>
+<circle cx="312.50" cy="178.5" r="3" fill="#246d98"/>
+<text x="320.50" y="184" font-size="13">0.035479 s</text>
+<text x="218" y="224" text-anchor="end" font-size="14">sys-buffer-8192</text>
+<rect x="230" y="205" width="29.55" height="25" rx="2" fill="#246d98"/>
+<circle cx="259.55" cy="217.5" r="3" fill="#246d98"/>
+<text x="267.55" y="223" font-size="13">0.015740 s</text>
+<text x="218" y="263" text-anchor="end" font-size="14">sys-buffer-65536</text>
+<rect x="230" y="244" width="30.48" height="25" rx="2" fill="#246d98"/>
+<circle cx="260.48" cy="256.5" r="3" fill="#246d98"/>
+<text x="268.48" y="262" font-size="13">0.015967 s</text>
+<text x="218" y="302" text-anchor="end" font-size="14">stdio-char</text>
+<rect x="230" y="283" width="205.20" height="25" rx="2" fill="#3a876d"/>
+<circle cx="435.20" cy="295.5" r="3" fill="#3a876d"/>
+<text x="443.20" y="301" font-size="13">0.233345 s</text>
+<text x="218" y="341" text-anchor="end" font-size="14">stdio-buffer-128</text>
+<rect x="230" y="322" width="56.39" height="25" rx="2" fill="#3a876d"/>
+<circle cx="286.39" cy="334.5" r="3" fill="#3a876d"/>
+<text x="294.39" y="340" font-size="13">0.023764 s</text>
+<text x="218" y="380" text-anchor="end" font-size="14">stdio-buffer-1024</text>
+<rect x="230" y="361" width="53.16" height="25" rx="2" fill="#3a876d"/>
+<circle cx="283.16" cy="373.5" r="3" fill="#3a876d"/>
+<text x="291.16" y="379" font-size="13">0.022615 s</text>
+<text x="218" y="419" text-anchor="end" font-size="14">stdio-buffer-8192</text>
+<rect x="230" y="400" width="42.29" height="25" rx="2" fill="#3a876d"/>
+<circle cx="272.29" cy="412.5" r="3" fill="#3a876d"/>
+<text x="280.29" y="418" font-size="13">0.019139 s</text>
+<text x="218" y="458" text-anchor="end" font-size="14">stdio-buffer-65536</text>
+<rect x="230" y="439" width="33.57" height="25" rx="2" fill="#3a876d"/>
+<circle cx="263.57" cy="451.5" r="3" fill="#3a876d"/>
+<text x="271.57" y="457" font-size="13">0.016741 s</text>
+<text x="530" y="540" text-anchor="middle" font-size="14">Mean real time (s)</text>
+</g></svg>
