@@ -21,6 +21,7 @@
 
 static int g_should_exit = 0;
 static int g_last_status = 0;
+static char *g_current_line = NULL;
 
 /* =========================================================================
  * Yardimci Bellek ve Sayi Fonksiyonlari
@@ -565,21 +566,20 @@ typedef int (*builtin_fn_t)(int argc, char **argv);
 typedef struct {
     const char *name;
     builtin_fn_t fn;
-    bool modifies_shell_state;
 } builtin_entry_t;
 
 static const builtin_entry_t BUILTINS[] = {
-    { "cd",          cmd_cd,          true  },
-    { "exit",        cmd_exit,        true  },
-    { "myumask",     cmd_myumask,     true  },
-    { "myls",        cmd_myls,        false },
-    { "mydu",        cmd_mydu,        false },
-    { "mylink",      cmd_mylink,      false },
-    { "mysymlink",   cmd_mysymlink,   false },
-    { "myreadlink",  cmd_myreadlink,  false },
-    { "mychmod",     cmd_mychmod,     false },
-    { "myunlink",    cmd_myunlink,    false },
-    { "mycat_bench", cmd_mycat_bench, false }
+    { "cd",          cmd_cd          },
+    { "exit",        cmd_exit        },
+    { "myumask",     cmd_myumask     },
+    { "myls",        cmd_myls        },
+    { "mydu",        cmd_mydu        },
+    { "mylink",      cmd_mylink      },
+    { "mysymlink",   cmd_mysymlink   },
+    { "myreadlink",  cmd_myreadlink  },
+    { "mychmod",     cmd_mychmod     },
+    { "myunlink",    cmd_myunlink    },
+    { "mycat_bench", cmd_mycat_bench }
 };
 
 static const builtin_entry_t *find_builtin(const char *name) {
@@ -611,8 +611,16 @@ static int wait_for_child(pid_t pid) {
     return 1;
 }
 
-/* Kabuk durumunu degistiren (cd, myumask) yerlesik komutlari yonlendirme ile calistirir */
-static int run_stateful_builtin_redirected(const builtin_entry_t *b, const command_t *cmd) {
+static void cleanup_child_memory(const command_t *cmd) {
+    free(g_current_line);
+    g_current_line = NULL;
+    if (cmd != NULL) {
+        free_command((command_t *)cmd);
+    }
+}
+
+/* Yerlesik komutlari kabuk FD'lerini koruyarak yonlendirme ile calistirir */
+static int run_builtin_redirected(const builtin_entry_t *b, const command_t *cmd) {
     int n = cmd->redir_count;
     int *saved_fds = (int *)malloc((size_t)n * sizeof(int));
     if (saved_fds == NULL) {
@@ -673,28 +681,7 @@ int execute_command(const command_t *cmd) {
         if (cmd->redir_count == 0 || strcmp(b->name, "exit") == 0) {
             return b->fn(cmd->argc, cmd->argv);
         }
-        if (b->modifies_shell_state) {
-            return run_stateful_builtin_redirected(b, cmd);
-        }
-
-        /* Yonlendirmeli yerlesik komutlari kabuk fd'lerini korumak icin alt surecte calistir */
-        fflush(stdout);
-        fflush(stderr);
-        pid_t pid = fork();
-        if (pid < 0) {
-            perror("minishell: fork");
-            return 1;
-        }
-        if (pid == 0) {
-            if (apply_redirections(cmd->redirs, cmd->redir_count) != 0) {
-                _exit(1);
-            }
-            int rc = b->fn(cmd->argc, cmd->argv);
-            fflush(stdout);
-            fflush(stderr);
-            _exit(rc & 0xFF);
-        }
-        return wait_for_child(pid);
+        return run_builtin_redirected(b, cmd);
     }
 
     /* Harici komutlar: fork -> child'da yonlendirme -> execvp -> parent'ta waitpid */
@@ -710,12 +697,16 @@ int execute_command(const command_t *cmd) {
     if (pid == 0) {
         if (cmd->redir_count > 0) {
             if (apply_redirections(cmd->redirs, cmd->redir_count) != 0) {
+                fflush(stderr);
+                cleanup_child_memory(cmd);
                 _exit(1);
             }
         }
         execvp(cmd->argv[0], cmd->argv);
         int err = errno;
         fprintf(stderr, "minishell: %s: %s\n", cmd->argv[0], strerror(err));
+        fflush(stderr);
+        cleanup_child_memory(cmd);
         _exit((err == ENOENT) ? 127 : 126);
     }
 
@@ -760,7 +751,9 @@ int run_shell_loop(void) {
             continue;
         }
 
+        g_current_line = line;
         g_last_status = execute_command(&cmd);
+        g_current_line = NULL;
         free_command(&cmd);
     }
 
