@@ -1,0 +1,5 @@
+scenario,unique_files,hardlinks_added,expected_bytes,mydu_on_bytes,mydu_off_bytes,on_skipped_hl,deviation_bytes,deviation_pct,on_exact_match
+e3_c0_no_hl,100,0,409600,409600,409600,0,0,0.00,YES
+e3_c1_hl_1x,100,100,409600,409600,819200,100,409600,100.00,YES
+e3_c2_hl_3x,100,300,409600,409600,1638400,300,1228800,300.00,YES
+e3_c3_hl_5x_64k,50,250,3276800,3276800,19660800,250,16384000,500.00,YES

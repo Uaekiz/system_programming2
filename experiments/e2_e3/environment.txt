@@ -1,0 +1,8 @@
+Date: 2026-12-16 22:24:07 UTC
+Kernel: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+CPU: model name	: 12th Gen Intel(R) Core(TM) i5-1235U
+Filesystem (TMPDIR): /dev/sdd       ext4 263112772 27624328 222050288  12% /
+Timing method: External Python harness using time.perf_counter() (wall/real) and POSIX os.wait4() rusage (user/system) over ./minishell (stdin pipe)
+Cache condition: Warm-cache (1 untimed warm-up pass before 5 measured repeats per E2 scenario)
+Repeats per E2 configuration: 5
