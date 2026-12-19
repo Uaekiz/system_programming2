@@ -1,0 +1,11 @@
+Date: 2026-12-19 13:22:54 UTC
+Commit: 538025736d980474757b04349fd94af8898020a3
+Branch: docs/student1-e1-experiment
+Kernel: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+OS: Ubuntu 24.04.5 LTS
+Compiler: gcc (Ubuntu 14.3.0-12ubuntu1~24~ppa1) 14.3.0
+CPU: AMD Ryzen 5 6600H with Radeon Graphics
+Filesystem (TMPDIR): /dev/sdd       ext4 1055762868 19720408 982338988   2% /
+Timing/Capture method: Python subprocess.run capturing parent stdout/stderr pipes and target files separately; byte-for-byte cross-check against POSIX /bin/sh
+Probe program: Raw POSIX write() on FD 1 (STDOUT_MSG\n, 11 B), FD 2 (STDERR_MSG\n, 11 B), FD 3 (FD3_MSG\n, 8 B), FD 9 (FD9_MSG\n, 8 B)
+Repeats per scenario: 3
