@@ -21,7 +21,7 @@ pass() { echo "PASS: $1"; PASS=$((PASS + 1)); }
 fail() { echo "FAIL: $1"; FAIL=$((FAIL + 1)); }
 
 # ------------------------------------------------------------------
-# Senaryo 6: myls -F (duzenli dosya, dizin /, symlink @, exec *, siralama)
+# Scenario 6: myls -F (regular file, dir /, symlink @, exec *, alphabetical sort)
 # ------------------------------------------------------------------
 S6="$TMPDIR/s6"
 mkdir -p "$S6/dir_alpha"
@@ -36,15 +36,15 @@ EXPECTED_S6=$(printf "a_exec.sh*\nb_regular.txt\nc_link@\ndir_alpha/")
 ACTUAL_S6="$(cat "$TMPDIR/s6_out.txt")"
 
 if [ "$ACTUAL_S6" = "$EXPECTED_S6" ]; then
-    pass "Senaryo 6: myls -F siniflandirma (/, @, *) ve alfabetik siralama"
+    pass "Scenario 6: myls -F classification (/, @, *) and alphabetical sorting"
 else
-    fail "Senaryo 6: myls -F beklenen ciktiyla uyusmuyor"
-    echo "--- Beklenen ---"; echo "$EXPECTED_S6"
-    echo "--- Gelen ---"; echo "$ACTUAL_S6"
+    fail "Scenario 6: myls -F output does not match expected"
+    echo "--- Expected ---"; echo "$EXPECTED_S6"
+    echo "--- Actual ---"; echo "$ACTUAL_S6"
 fi
 
 # ------------------------------------------------------------------
-# Senaryo 7: mydu vs mydu -n (ic ice dizinler, hard link, symlink dongusu)
+# Scenario 7: mydu vs mydu -n (nested directories, hard links, symlink loop)
 # ------------------------------------------------------------------
 S7="$TMPDIR/s7"
 mkdir -p "$S7/sub1/sub2" "$NOACCESS_DIR"
@@ -58,27 +58,27 @@ chmod 000 "$NOACCESS_DIR"
 printf "mydu %s > %s/s7_on.txt 2> %s/s7_on.err\nexit\n" "$S7" "$TMPDIR" "$TMPDIR" | ./minishell >/dev/null 2>&1
 printf "mydu -n %s > %s/s7_off.txt 2> %s/s7_off.err\nexit\n" "$S7" "$TMPDIR" "$TMPDIR" | ./minishell >/dev/null 2>&1
 
-# Beklenen: ON = 5120 bytes (2048 + 3072), OFF = 9216 bytes (5120 + 2*2048)
+# Expected: ON = 5120 bytes (2048 + 3072), OFF = 9216 bytes (5120 + 2*2048)
 if grep -q "Total logical size: 5120 bytes" "$TMPDIR/s7_on.txt" \
    && grep -q "Hard-links skipped: 2" "$TMPDIR/s7_on.txt" \
    && grep -q "Errors: 1" "$TMPDIR/s7_on.txt" \
    && grep -q "Permission denied" "$TMPDIR/s7_on.err"; then
-    pass "Senaryo 7a: mydu (inode ON = 5120 B, 2 hard-link atlandi, symlink dongusu guvenli, yetkisiz dizinde devam)"
+    pass "Scenario 7a: mydu (inode ON = 5120 B, 2 hard links skipped, symlink loop safe, chmod 000 recovery)"
 else
-    fail "Senaryo 7a: mydu (inode ON) beklenen sonucu vermedi"
+    fail "Scenario 7a: mydu (inode ON) did not match expected output"
     cat "$TMPDIR/s7_on.txt"; cat "$TMPDIR/s7_on.err"
 fi
 
 if grep -q "Total logical size: 9216 bytes" "$TMPDIR/s7_off.txt" \
    && grep -q "Hard-links skipped: 0" "$TMPDIR/s7_off.txt"; then
-    pass "Senaryo 7b: mydu -n (inode OFF = 9216 B, hard-link cift sayim kanitlandi)"
+    pass "Scenario 7b: mydu -n (inode OFF = 9216 B, hard-link double counting confirmed)"
 else
-    fail "Senaryo 7b: mydu -n (inode OFF) beklenen sonucu vermedi"
+    fail "Scenario 7b: mydu -n (inode OFF) did not match expected output"
     cat "$TMPDIR/s7_off.txt"
 fi
 
 # ------------------------------------------------------------------
-# Ek Sinir Testi: Derin agacta sinirli DIR* (ulimit -n 16, 40 seviye)
+# Additional boundary check: bounded DIR* on deep tree (ulimit -n 16, 40 levels)
 # ------------------------------------------------------------------
 DEEP="$TMPDIR/deep40"
 CUR="$DEEP"
@@ -94,12 +94,12 @@ printf "abc\n" > "$CUR/leaf.txt" # 4 bytes
 if grep -q "Total logical size: 4 bytes" "$TMPDIR/deep.txt" \
    && grep -q "Directories: 41" "$TMPDIR/deep.txt" \
    && grep -q "Errors: 0" "$TMPDIR/deep.txt"; then
-    pass "Senaryo 7c: Derin agacta sinirli DIR* (ulimit -n 16, 41 dizin, 0 hata)"
+    pass "Scenario 7c: bounded DIR* on deep tree (ulimit -n 16, 41 directories, 0 errors)"
 else
-    fail "Senaryo 7c: ulimit -n 16 derin dizin testi basarisiz"
+    fail "Scenario 7c: deep directory traversal failed under ulimit -n 16"
     cat "$TMPDIR/deep.txt"; cat "$TMPDIR/deep.err"
 fi
 
 echo "------------------------------------------------------------"
-echo "Ozet: $PASS PASS / $FAIL FAIL"
+echo "Summary: $PASS PASS / $FAIL FAIL"
 [ "$FAIL" -eq 0 ]
