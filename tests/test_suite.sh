@@ -5,6 +5,8 @@
 #   bash tests/test_suite.sh
 
 set -Eeuo pipefail
+export LC_ALL=C
+umask 022
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$ROOT_DIR"

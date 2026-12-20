@@ -20,7 +20,9 @@ make CFLAGS='-std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror
 echo '[PASS] Warning-free full build'
 
 gcc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -g tests/test_unlink_open.c -o "$WORK/unlink_test"
-git diff --check
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    git diff --check
+fi
 cd "$WORK"
 # Non-aligned binary data, including 0x00 and 0xff.
 python3 -c 'from pathlib import Path; Path("source.bin").write_bytes(bytes(range(256))*128+b"\x00\xff\x7f")'
