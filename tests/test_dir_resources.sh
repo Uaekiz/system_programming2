@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 if ! command -v valgrind >/dev/null 2>&1; then
-    echo "ERROR: valgrind kurulu degil. Kurulum: sudo apt-get install -y valgrind" >&2
+    echo "ERROR: valgrind is not installed. Install with: sudo apt-get install -y valgrind" >&2
     exit 1
 fi
 
@@ -22,15 +22,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "=== [1/3] Kati Derleme Kontrolu (-Wall -Wextra -Wpedantic -Werror) ==="
+echo "=== [1/3] Strict Build Check (-Wall -Wextra -Wpedantic -Werror) ==="
 make clean >/dev/null
 if ! make CFLAGS="-std=c11 -Wall -Wextra -Wpedantic -Werror -g -Iinclude"; then
-    echo "FAIL: Kati derleme basarisiz."
+    echo "FAIL: Strict build failed."
     exit 1
 fi
-echo "PASS: 0 hata, 0 uyari ile minishell derlendi."
+echo "PASS: minishell built with 0 errors and 0 warnings."
 
-echo "=== [2/3] Izole Test Agaci Hazirlaniyor ($TMPDIR) ==="
+echo "=== [2/3] Preparing Isolated Test Tree ($TMPDIR) ==="
 TREE="$TMPDIR/tree"
 mkdir -p "$TREE/sub_a/sub_b" "$NOACCESS_DIR"
 dd if=/dev/zero of="$TREE/regular.bin" bs=1024 count=2 status=none
@@ -86,7 +86,7 @@ run_valgrind_case() {
     fi
 }
 
-echo "=== [3/3] Birlesik minishell Valgrind Bellek & DIR*/FD Kontrolleri ==="
+echo "=== [3/3] Integrated minishell Valgrind Memory & DIR*/FD Checks ==="
 run_valgrind_case "01_myls_default"             "myls $TREE"
 run_valgrind_case "02_myls_classify"            "myls -F $TREE"
 run_valgrind_case "03_myls_subdir_classify"     "myls -F $TREE/sub_a"
@@ -110,7 +110,7 @@ mydu -n $TREE
 mydu $DEEP"
 
 echo "------------------------------------------------------------"
-echo "Sonuc: $PASS_COUNT PASS / $FAIL_COUNT FAIL (Toplam $((PASS_COUNT + FAIL_COUNT)))"
+echo "Result: $PASS_COUNT PASS / $FAIL_COUNT FAIL (Total $((PASS_COUNT + FAIL_COUNT)))"
 
 if [ "$FAIL_COUNT" -ne 0 ]; then
     exit 1
